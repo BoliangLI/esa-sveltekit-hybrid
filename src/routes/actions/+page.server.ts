@@ -21,7 +21,10 @@ function parseNotes(raw: string | undefined): NoteEntry[] {
   }
 }
 
-export const load: PageServerLoad = async ({ cookies }) => {
+export const load: PageServerLoad = async ({ cookies, setHeaders }) => {
+  // The same URL renders different notes for each visitor, including the empty state.
+  setHeaders({ 'cache-control': 'private, no-store' });
+
   return {
     notes: parseNotes(cookies.get(COOKIE_NAME)),
   };

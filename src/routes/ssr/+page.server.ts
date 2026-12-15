@@ -12,6 +12,8 @@ const INTERESTING_HEADERS = [
 ];
 
 export const load: PageServerLoad = async (event) => {
+  event.setHeaders({ 'cache-control': 'private, no-store' });
+
   const name = event.url.searchParams.get('name')?.trim() || '';
   const selectedHeaders = INTERESTING_HEADERS.map((key) => ({
     name: key,
